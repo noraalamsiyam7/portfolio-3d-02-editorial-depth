@@ -1,20 +1,60 @@
-# Portfolio 3D 02 — Editorial Depth
+# Portfolio Serial 02 — The Daily Portfolio (Newspaper Issue)
 
-Serial **02** of 10 creative 3D animated portfolio demos, created after live portfolio research (award sites, Bangladesh examples, social/YouTube tactics). Published so each demo can be opened and checked one by one.
+Serial **02** of 10 portfolio demos. **This redesign replaces the previous
+same-template version** ("Editorial Depth" canvas hero + generic cards) with
+a completely different concept: the whole page is a newspaper issue.
 
-## Demo details
-- **Demo person:** Nusrat Jahan — Brand & Editorial Designer, Chattogram, Bangladesh *(fictional demo details)*
-- **Concept:** Editorial Depth · animated 3D canvas scene (`layers`), orbit rings, pointer parallax, 3D tilt cards, scroll reveal
-- **Palette:** background `#f6efe4`, accent `#c2410c`, accent 2 `#7c2d12`
-- **Sections:** Hero with availability + WhatsApp CTA, stats, selected work (problem → outcome), services, 4-step process, FAQ, final CTA, sticky mobile WhatsApp/Work bar
-- **Rules built in:** mobile-first, no loader, no fake proof (all outcomes labelled demo), reduced-motion support, 48px tap targets, no external images/fonts to slow mobile data
+## Concept
+- **Demo person:** Nusrat Jahan — brand & editorial designer, Chattogram
+  *(fictional, labelled DEMO on-page)*
+- **Platform / vibe:** cream newsprint with subtle paper texture, black ink,
+  burgundy accent; serif newspaper typography (Georgia/Times system stack),
+  Arial for datelines/labels. Masthead "The Daily Portfolio" with ears,
+  strap line, issue/date/price line ("Price: one WhatsApp message*"),
+  double rules and a table of contents (A1 Front page … C2 Subscribe).
+- **Modules:** front-page lead story with byline, drop cap and multi-column
+  article (2 columns desktop, collapses to 1 on phone) · **animated 3D
+  scene** (below) with photo-style caption · demo stats strip · projects as
+  front-page "Top stories" with rules, bylines, CSS-art plates with captions
+  and demo results · pull quote · services as a boxed **classifieds** section
+  with demo prices · process as "How an issue is made" · FAQ as "Letters to
+  the editor" · burgundy **subscription** (WhatsApp) box with dashed demo
+  coupon · colophon footer · sticky mobile WhatsApp/top-stories bar.
+- **Interaction:** live issue date in the dateline, scroll reveal, pointer
+  parallax on the 3D scene, native `<details>` letters.
+
+## 3D scene + performance
+- Custom canvas 3D (no library, no external assets): **extruded serif
+  letters "NJ"** built from stacked burgundy depth layers with a lit
+  cream→gold→burgundy face, ink outline, moving gloss sweep and soft ground
+  shadow, surrounded by four **folding paper pages** (projected quads with
+  fold shading, printed headline bars/lines, burgundy initials) floating
+  over faint newsprint columns with soft shadows on the paper.
+- Renders at `devicePixelRatio` **capped at 2** for sharpness; resizes via
+  `ResizeObserver`; **pauses when the tab is hidden**; fewer extrusion
+  layers/particles/columns on small screens; pointer parallax (passive).
+- `prefers-reduced-motion`: scene renders one static frame, reveals disabled.
+  Graceful fallback: if canvas is unavailable the gradient plate + caption
+  still read as intentional artwork.
+
+## Phone rules (built in)
+Viewport meta; no horizontal overflow/clipping at 360–390px (contents strip
+scrolls internally, columns collapse, justified text hyphenates); 17px body;
+48px+ tap targets; sticky mobile CTA; hero scene fills its plate on phone
+and desktop; no external fonts/images — CSS/canvas artwork only.
+
+## Replace-demo checklist
+1. Real name, role, city, biography — remove every DEMO label only when true.
+2. Real project stories with permitted results; replace CSS-art plates with
+   real work images (optimised) or keep as labelled concept art.
+3. Real services/prices in the classifieds, real process terms, real stats.
+4. Real testimonial with permission, or delete the pull quote; delete or
+   honour the demo coupon.
+5. WhatsApp placeholder (`href="#subscribe"`, "add real number") → real
+   `wa.me` link with prefilled message.
+6. Domain, SEO title/description, OG image, analytics; QA buttons, slow 4G,
+   360/390px + desktop, reduced-motion, share preview.
 
 ## Run / check
-Open `index.html` in any browser, or use the GitHub Pages link for this repo. Test at phone width first, then desktop.
-
-## Make it a real client portfolio
-1. Replace demo name, role, city, photo, services, projects and outcomes with real, permitted details.
-2. Replace the WhatsApp placeholder with the client's real `wa.me` link with a prefilled message.
-3. Add real testimonials/logos only with permission; label concept work as concept.
-4. Set domain, SEO title/description, OG share image, analytics and Search Console.
-5. QA: every button/form, slow 4G, Bangla text if used, contrast, keyboard focus, share preview in WhatsApp/Facebook.
+Open `index.html` in any browser. Check phone width first, then desktop.
+JS verified with `node --check` on the extracted script.
