@@ -421,4 +421,36 @@ footer.colophon{text-align:center;color:#6b5b41;font-size:14.5px;padding:34px 8p
   })();
 })();
 </script>
+
+<!-- WOW-SIGNATURE-02 headline-scatter + page-flip -->
+<style>html,body{overflow-x:clip}.wow-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}@media(pointer:coarse){.wow-glow{display:none}}@keyframes wowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.wow-in{animation:wowIn .7s cubic-bezier(.2,.8,.2,1) both}.wow-in2{animation-delay:.12s}.wow-in3{animation-delay:.24s}@media(prefers-reduced-motion:reduce){.wow-in{animation:none}.wow-glow{display:none}}.headline{cursor:pointer}.headline .wl{display:inline-block;transition:transform .55s cubic-bezier(.2,.9,.3,1.4),color .3s;will-change:transform}
+.headline.scattered .wl{color:#7a1f2b}.scene{position:relative;perspective:1200px}
+.wow-page{position:absolute;inset:8px;background:linear-gradient(100deg,#fff8e7,#f3e5c3);color:#1a1512;border:1px solid #c9b48a;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;transform-origin:left center;transform:rotateY(-92deg);opacity:0;pointer-events:none;backface-visibility:hidden}
+.wow-page.flip{animation:wowFlip 1.6s ease-in-out both}.wow-page b{font:700 clamp(26px,7vw,44px) Georgia,serif}.wow-page span{letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+@keyframes wowFlip{0%{transform:rotateY(-92deg);opacity:0}18%{opacity:1}45%,60%{transform:rotateY(0);opacity:1}100%{transform:rotateY(88deg);opacity:0}}
+.wow-flipbtn{min-height:48px;margin-top:10px;padding:10px 18px;background:#7a1f2b;color:#fff8e7;border:0;font:700 15px Georgia,serif;cursor:pointer;width:100%}
+@media(prefers-reduced-motion:reduce){.headline .wl{transition:none}.wow-page.flip{animation:none}}</style>
+<script>(function(){'use strict';var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+function glow(c){if(RM||!FINE)return;var g=document.createElement('div');g.className='wow-glow';g.style.background='radial-gradient(circle,'+c+' 0%,transparent 65%)';document.body.appendChild(g);addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.opacity='1'},{passive:true});}
+function magnetic(sel){if(RM||!FINE)return;document.querySelectorAll(sel).forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*10+'px,'+((e.clientY-r.top)/r.height-.5)*8+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});}
+function entrance(sel){document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('wow-in');if(i===1)el.classList.add('wow-in2');if(i>1)el.classList.add('wow-in3')});}
+glow('rgba(122,31,43,.14)');magnetic('.btn');entrance('.masthead,.headline,.dek');
+var h=document.querySelector('.headline');
+if(h){(function split(node){Array.prototype.slice.call(node.childNodes).forEach(function(n){
+if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split('').forEach(function(ch){
+if(ch===' '){f.appendChild(document.createTextNode(' '))}else{var s=document.createElement('span');s.className='wl';s.textContent=ch;f.appendChild(s)}});node.replaceChild(f,n)}
+else if(n.nodeType===1)split(n)})})(h);
+h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-label','Headline: tap to scatter and reassemble the type');
+var busy=false;function scatter(){if(RM||busy)return;busy=true;h.classList.add('scattered');
+h.querySelectorAll('.wl').forEach(function(s){s.style.transform='translate('+((Math.random()-.5)*46)+'px,'+((Math.random()-.5)*38)+'px) rotate('+((Math.random()-.5)*52)+'deg)'});
+setTimeout(function(){h.querySelectorAll('.wl').forEach(function(s){s.style.transform=''});h.classList.remove('scattered');busy=false},950);}
+h.addEventListener('pointerenter',scatter);h.addEventListener('click',scatter);
+h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();scatter()}});}
+var scene=document.querySelector('.scene');
+if(scene){var page=document.createElement('div');page.className='wow-page';page.setAttribute('aria-hidden','true');
+page.innerHTML='<span>Page A2 · continued</span><b>…and the brand<br>made the front page.</b><span>Demo issue · no ink was harmed</span>';scene.appendChild(page);
+var btn=document.createElement('button');btn.type='button';btn.className='wow-flipbtn';btn.textContent='↷ Flip this page (demo)';
+scene.appendChild(btn);btn.addEventListener('click',function(){if(RM){page.style.opacity='1';page.style.transform='none';setTimeout(function(){page.style.opacity='0'},1200);return}
+page.classList.remove('flip');void page.offsetWidth;page.classList.add('flip')});}
+})();</script>
 </body></html>

@@ -58,3 +58,6 @@ and desktop; no external fonts/images — CSS/canvas artwork only.
 ## Run / check
 Open `index.html` in any browser. Check phone width first, then desktop.
 JS verified with `node --check` on the extracted script.
+
+## Signature wow moment (masterpiece pass)
+Hover/tap/Enter the front-page headline: every letter scatters like loose type, then reassembles. "Flip this page" turns a printed page over the 3D plate (Page A2 reveal). Magnetic buttons + burgundy cursor glow on fine pointers; entrance <1s; reduced-motion disables scatter/flip animation.
